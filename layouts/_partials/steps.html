@@ -1,0 +1,6 @@
+<div class="head"><div class="eyebrow">{{ .eyebrow }}</div><h2>{{ .title }}</h2></div>
+<ol class="steps">
+  {{- range $i, $s := .items }}
+  <li><div class="n">{{ T "step" }} {{ add $i 1 }}</div><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+  {{- end }}
+</ol>

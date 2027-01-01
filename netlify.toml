@@ -1,0 +1,7 @@
+[build]
+publish = "public"
+command = "npm run build"
+
+[build.environment]
+HUGO_VERSION = "0.169.0"
+NODE_VERSION = "22"

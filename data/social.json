@@ -1,0 +1,8 @@
+{
+  "main": [
+    { "name": "LinkedIn", "link": "" },
+    { "name": "Instagram", "link": "" },
+    { "name": "Facebook", "link": "" },
+    { "name": "Telegram", "link": "" }
+  ]
+}

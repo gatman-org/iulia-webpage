@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ $c := site.Params.company }}
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">{{ .Title }}</div>
+    <h1>{{ .Params.heading }}</h1>
+    <p class="sub">{{ .Description }}</p>
+  </div>
+</section>
+<section>
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow">{{ T "details" }}</div>
+      <div class="rule"></div>
+      <dl class="details">
+        <div><dt>{{ T "company" }}</dt><dd>{{ $c.name }}</dd></div>
+        <div><dt>IDNO</dt><dd>{{ with $c.idno }}{{ . }}{{ else }}<span class="blank"></span>{{ end }}</dd></div>
+        <div><dt>{{ T "address" }}</dt><dd>{{ with $c.address }}{{ . }}{{ else }}<span class="blank"></span>{{ end }}</dd></div>
+        <div><dt>{{ T "phone" }}</dt><dd>{{ with $c.phone }}<a href="tel:{{ replaceRE `[^+\d]` "" . }}">{{ . }}</a>{{ else }}<span class="blank"></span>{{ end }}</dd></div>
+        <div><dt>E-mail</dt><dd>{{ with $c.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ else }}<span class="blank"></span>{{ end }}</dd></div>
+        <div><dt>{{ T "social" }}</dt><dd>{{ partial "social.html" . }}</dd></div>
+        <div><dt>{{ T "hours" }}</dt><dd>{{ T "hours_text" | safeHTML }}</dd></div>
+      </dl>
+      <div class="person">
+        {{ partial "pic.html" (dict "src" "images/contacts.jpg" "alt" (T "portrait_alt") "ratio" 1.25 "widths" (slice 180 360) "sizes" "120px" "anchor" "Center") }}
+        <div class="sign">{{ T "person" }}<span>{{ T "person_note" }}</span></div>
+      </div>
+    </div>
+    <div class="form-card" id="request">
+      <h2>{{ T "form_title" }}</h2>
+      <p>{{ T "form_text" }}</p>
+      {{ partial "form-open.html" (dict "class" "form" "action" site.Params.contact_form_action "ok" (T "f_ok")) }}
+        {{ partial "fields.html" (dict "page" . "full" true "send" (T "f_send_contact")) }}
+      </form>
+    </div>
+  </div>
+</section>
+{{ end }}

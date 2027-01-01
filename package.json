@@ -1,0 +1,16 @@
+{
+  "name": "ir-smart-sales",
+  "private": true,
+  "scripts": {
+    "theme": "node scripts/themeGenerator.js",
+    "dev": "npm run theme && hugo server",
+    "build": "npm run theme && hugo --gc --minify --cleanDestinationDir"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/typography": "^0.5.20",
+    "tailwind-bootstrap-grid": "^7.0.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

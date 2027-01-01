@@ -1,0 +1,17 @@
+# Dark mode is off: the brand brief asks for a light theme only.
+theme_switcher = false
+theme_default = "light"
+
+# Form endpoints (Formspree, Getform, Basin or your own handler).
+# While empty, the forms tell the visitor they are not connected yet
+# and the build prints a warning.
+contact_form_action = ""
+subscribe_form_action = ""
+
+# Company details. Empty values show as blank lines on the Contacts page.
+[company]
+name = "IR SMART SALES S.R.L."
+idno = ""
+address = ""
+phone = ""     # example: "+373 60 000 000"
+email = ""

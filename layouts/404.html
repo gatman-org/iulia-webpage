@@ -1,0 +1,6 @@
+{{ define "main" }}
+<section class="page-head"><div class="wrap">
+  <div class="eyebrow">404</div><h1>{{ T "nf_title" }}</h1><p class="sub">{{ T "nf_text" }}</p>
+  <div class="ctas"><a class="cta cta-primary" href="{{ site.Home.RelPermalink }}">{{ T "home" }}</a><a class="cta cta-outline" href="{{ (site.GetPage "/services").RelPermalink }}">{{ T "all_services" }}</a></div>
+</div></section>
+{{ end }}

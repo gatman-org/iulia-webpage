@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <a href="{{ site.Home.RelPermalink }}">{{ partialCached "logo.html" "white" "white" }}</a>
+      <nav aria-label="Footer">
+        {{- range slice "about" "services" "blog" "contact" }}
+        {{- with site.GetPage (printf "/%s" .) }}
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- end }}{{ end }}
+      </nav>
+    </div>
+    <div class="bot">
+      <span>© IR SMART SALES SRL. {{ T "rights" }} {{ with site.GetPage "/pages/privacy-policy" }}<a href="{{ .RelPermalink }}">{{ T "privacy" }}</a>{{ end }}</span>
+      <span>{{ partial "social.html" . }}</span>
+    </div>
+  </div>
+</footer>

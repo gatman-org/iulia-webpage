@@ -1,0 +1,52 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">{{ .Params.hero.eyebrow }}</div>
+      <h1>{{ .Params.hero.title | safeHTML }}</h1>
+      <p class="sub">{{ .Params.hero.text }}</p>
+      <div class="ctas"><a class="cta cta-primary" href="#request">{{ T "book" }} →</a><a class="cta cta-outline" href="#services">{{ T "explore" }}</a></div>
+      <figure class="quote"><blockquote>{{ .Params.quote }}</blockquote><figcaption>— {{ T "person" }}, {{ T "role_inline" }}</figcaption></figure>
+    </div>
+    <div class="photo">{{ partial "pic.html" (dict "src" "images/iulia-raiscaia-hero.jpg" "alt" (T "portrait_alt") "ratio" 1.25 "widths" (slice 480 800 1200) "sizes" "(min-width:900px) 480px, 100vw" "eager" true) }}</div>
+  </div>
+</section>
+
+{{ with .Params.founder }}
+<section class="mist">
+  <div class="wrap about">
+    <div class="photo">{{ partial "pic.html" (dict "src" "images/iulia-raiscaia-about.jpg" "alt" (T "portrait_alt") "ratio" 1.25 "widths" (slice 480 800 1200) "sizes" "(min-width:900px) 450px, 100vw") }}</div>
+    <div>
+      <div class="eyebrow">{{ .eyebrow }}</div>
+      <h2>{{ .title }}</h2>
+      <div class="rule"></div>
+      <p>{{ .intro }}</p>
+      <div class="chain">{{ range $i, $c := .chain }}{{ if $i }}<i>→</i>{{ end }}<span>{{ $c }}</span>{{ end }}</div>
+      <p>{{ .clients }}</p>
+      <p>{{ .promise }}</p>
+      <div class="sign">{{ T "person" }}<span>{{ T "role" }}</span></div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<section id="services">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">{{ .Params.ecosystem.eyebrow }}</div><h2>{{ .Params.ecosystem.title }}</h2></div>
+    {{ partial "services-grid.html" . }}
+  </div>
+</section>
+
+<section class="with-bg">
+  {{ partial "pic.html" (dict "src" "images/bg-who-we-help.jpg" "alt" "" "ratio" 0.6 "widths" (slice 900 1900) "class" "bg bg-help") }}
+  <div class="wrap">{{ partial "segments.html" . }}</div>
+</section>
+
+<section class="with-bg mist">
+  {{ partial "pic.html" (dict "src" "images/bg-how-we-work.jpg" "alt" "" "ratio" 0.6 "widths" (slice 900 1900) "class" "bg bg-work") }}
+  <div class="wrap">{{ partial "steps.html" .Params.steps }}</div>
+</section>
+
+{{ partial "banner.html" (dict "page" . "title" (T "banner_title") "text" (T "banner_text")) }}
+{{ partial "request.html" (dict "page" . "title" (T "request_title") "send" (T "f_send")) }}
+{{ end }}

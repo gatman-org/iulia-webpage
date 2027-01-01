@@ -1,0 +1,40 @@
+{{- $page := . -}}
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partialCached "logo.html" "dark-navy" "dark-navy" }}</a>
+    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="{{ T "menu" }}"><span></span><span></span><span></span></button>
+    <div class="nav-panel" id="nav">
+      <nav class="main-nav" aria-label="{{ T "menu" }}">
+        <ul>
+          {{- range slice "about" "services" "blog" "contact" }}
+          {{- $p := site.GetPage (printf "/%s" .) }}
+          <li{{ if eq . "services" }} class="has-sub"{{ end }}>
+            <a href="{{ $p.RelPermalink }}"{{ if eq $page.Section . }} class="active"{{ end }}{{ if eq $page $p }} aria-current="page"{{ end }}>{{ $p.Title }}</a>
+            {{- if eq . "services" }}
+            <ul class="sub">
+              {{- range $p.RegularPages.ByWeight }}
+              <li><a href="{{ .RelPermalink }}"{{ if eq $page . }} aria-current="page"{{ end }}><i>{{ .Params.number }}</i>{{ .Title }}</a></li>
+              {{- end }}
+            </ul>
+            {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+      </nav>
+      <div class="langs">
+        {{- range slice "en" "ro" "ru" }}
+        {{- $lang := . }}
+        {{- $target := "" }}
+        {{- range site.Home.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end }}
+        {{- /* Articles differ per language, so an untranslated post links to that language's blog. */}}
+        {{- if eq $page.Section "blog" }}{{ range (site.GetPage "/blog").AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end }}{{ end }}
+        {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end }}
+        {{- with $target }}
+        <a href="{{ .RelPermalink }}" lang="{{ $lang }}" hreflang="{{ $lang }}"{{ if eq $lang $page.Language.Lang }} aria-current="true"{{ end }}>{{ $lang | upper }}</a>
+        {{- end }}
+        {{- end }}
+      </div>
+      <a class="cta cta-primary" href="{{ partial "book-url.html" . }}">{{ T "book" }}</a>
+    </div>
+  </div>
+</header>

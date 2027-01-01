@@ -1,0 +1,13 @@
+{{- /* Responsive WebP. src, alt, ratio (height/width), widths, sizes, anchor, class, eager */ -}}
+{{- $img := resources.Get .src -}}
+{{- if not $img }}{{ errorf "Image not found: %s" .src }}{{ end -}}
+{{- $anchor := .anchor | default "Center" -}}
+{{- $set := slice -}}
+{{- $last := "" -}}
+{{- $ratio := .ratio -}}
+{{- range .widths -}}
+  {{- $h := int (math.Round (mul (float .) $ratio)) -}}
+  {{- $last = $img.Fill (printf "%dx%d webp %s" . $h $anchor) -}}
+  {{- $set = $set | append (printf "%s %dw" $last.RelPermalink .) -}}
+{{- end -}}
+<img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">

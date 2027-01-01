@@ -1,0 +1,7 @@
+node_modules/
+public/
+resources/
+.hugo_build.lock
+.DS_Store
+# Client source material (original photos, Word/PDF briefs): kept locally only
+WEBSITE-INSTRUCTIONS/

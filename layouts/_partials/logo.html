@@ -1,0 +1,2 @@
+{{- $l := (resources.Get (printf "images/logo-%s.png" .)).Resize "400x webp" -}}
+<img src="{{ $l.RelPermalink }}" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="IR SMART SALES">

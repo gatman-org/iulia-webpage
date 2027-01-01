@@ -1,0 +1,1 @@
+{{- range $i, $s := hugo.Data.social.main }}{{ if $i }} · {{ end }}{{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}{{ end -}}

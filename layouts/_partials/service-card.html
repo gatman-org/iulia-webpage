@@ -1,0 +1,9 @@
+<article class="card">
+  {{ partial "pic.html" (dict "src" .page.Params.image "alt" .page.Params.image_alt "ratio" 0.527 "widths" (slice 380 760) "sizes" "(min-width:1000px) 360px, (min-width:640px) 50vw, 100vw") }}
+  <div class="body">
+    <div class="num">{{ .page.Params.number }}</div>
+    <h3><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>
+    <p>{{ .page.Params.card }}</p>
+    <span class="more" aria-hidden="true">{{ .label }} →</span>
+  </div>
+</article>

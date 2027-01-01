@@ -1,0 +1,11 @@
+<div class="cards">
+  {{- range (site.GetPage "/services").RegularPages.ByWeight }}
+  {{ partial "service-card.html" (dict "page" . "label" (T "more")) }}
+  {{- end }}
+  <div class="card card-cta">
+    <div class="eyebrow gold">{{ T "start_eyebrow" }}</div>
+    <h3>{{ T "start_title" }}</h3>
+    <p>{{ T "start_text" }}</p>
+    <a href="{{ partial "book-url.html" . }}">{{ T "book" }} →</a>
+  </div>
+</div>

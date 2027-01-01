@@ -1,0 +1,42 @@
+{{- $title := .Params.meta_title | default (printf "%s | %s" (.Params.heading | default .Title) site.Title) -}}
+{{- $desc := .Description | default site.Home.Description -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if .IsTranslated }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- if eq .Language.Lang "ru" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+{{- end }}
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+<link rel="icon" type="image/png" href="{{ "favicon-512.png" | relURL }}" sizes="512x512">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "og-image.jpg" | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ site.Language.Lang }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- if .IsHome }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ProfessionalService" "name" site.Params.company.name "url" .Permalink "description" $desc "image" ("og-image.jpg" | absURL) "areaServed" (slice "Moldova" "Europe") "founder" (dict "@type" "Person" "name" (T "person")) | jsonify | safeJS }}</script>
+{{- end }}
+{{- $f := hugo.Data.theme.fonts.font_family }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ printf "https://fonts.googleapis.com/css2?family=%s&family=%s&display=swap" $f.primary $f.secondary | safeURL }}">
+{{- $css := resources.Get "css/main.css" | css.TailwindCSS (dict "inlineImports" true "minify" hugo.IsProduction) }}
+{{- if hugo.IsProduction }}{{ $css = $css | fingerprint }}{{ end }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- $js := resources.Get "js/site.js" }}
+{{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
+<script defer src="{{ $js.RelPermalink }}"></script>

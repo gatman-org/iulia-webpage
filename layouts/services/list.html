@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">{{ .Title }}</div>
+    <h1>{{ .Params.heading }}</h1>
+    <p class="sub">{{ .Description }}</p>
+  </div>
+</section>
+<section><div class="wrap">{{ partial "services-grid.html" . }}</div></section>
+{{ partial "banner.html" (dict "page" . "title" (T "banner_title") "text" (T "banner_text")) }}
+{{ end }}

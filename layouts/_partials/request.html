@@ -1,0 +1,8 @@
+<section class="mist" id="request">
+  <div class="wrap request">
+    <div><div class="eyebrow">{{ T "request" }}</div><h2>{{ .title }}</h2><div class="rule"></div><p>{{ T "request_text" }}</p></div>
+    {{ partial "form-open.html" (dict "class" "form" "action" site.Params.contact_form_action "ok" (T "f_ok")) }}
+      {{ partial "fields.html" (dict "page" .page "send" .send) }}
+    </form>
+  </div>
+</section>

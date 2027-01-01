@@ -1,0 +1,15 @@
+[en]
+label = "EN"
+locale = "en"
+contentDir = "content/english"
+weight = 3
+[ro]
+label = "RO"
+locale = "ro"
+contentDir = "content/romanian"
+weight = 2
+[ru]
+label = "RU"
+locale = "ru"
+contentDir = "content/russian"
+weight = 1

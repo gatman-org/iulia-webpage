@@ -1,0 +1,49 @@
+{{ define "main" }}
+<section class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">{{ .Params.eyebrow }}</div>
+    <h1>{{ .Params.heading }}</h1>
+    <p class="sub">{{ .Description }}</p>
+    <div class="filters" data-filters>
+      <button type="button" aria-pressed="true" data-cat="">{{ T "all_posts" }}</button>
+      {{- $posts := .RegularPages }}
+      {{- range slice "operations" "sales-teams" "market-entry" "digital-finance-legal" }}
+      <button type="button" aria-pressed="false" data-cat="{{ . }}"{{ if not (where $posts "Params.category" .) }} disabled{{ end }}>{{ T (printf "cat_%s" .) }}</button>
+      {{- end }}
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="posts">
+      {{ range .RegularPages.ByDate.Reverse }}
+      <article class="post" data-cat="{{ .Params.category }}">
+        {{ partial "cover.html" . }}
+        <div class="body">
+          {{ partial "post-meta.html" . }}
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <p>{{ .Description }}</p>
+          <span class="more" aria-hidden="true">{{ T "read" }} →</span>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<section class="digest mist">
+  <div class="txt">
+    <div class="eyebrow">{{ T "digest" }}</div>
+    <h2>{{ T "digest_title" }}</h2>
+    <p>{{ T "digest_text" }}</p>
+    {{ partial "form-open.html" (dict "class" "subscribe" "action" site.Params.subscribe_form_action "ok" (T "f_ok_sub")) }}
+      <input type="hidden" name="language" value="{{ site.Language.Lang }}">
+      <p class="hp" aria-hidden="true"><label>Website <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+      <div class="inline"><input type="email" name="email" required autocomplete="email" aria-label="E-mail" placeholder="{{ T "f_email_ph" }}"><button class="cta cta-primary" type="submit">{{ T "subscribe" }}</button></div>
+      <p class="note">{{ T "f_note" }} {{ partial "policy-link.html" . }}.</p>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+  {{ partial "pic.html" (dict "src" "images/bg-blog-subscribe.jpg" "alt" "" "ratio" 0.7 "widths" (slice 800 1500) "sizes" "(min-width:900px) 50vw, 100vw") }}
+</section>
+{{ partial "banner.html" (dict "page" . "title" (T "blog_banner_title") "text" (T "blog_banner_text")) }}
+{{ end }}

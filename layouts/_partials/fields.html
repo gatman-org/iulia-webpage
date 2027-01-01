@@ -1,0 +1,29 @@
+{{- /* Shared form body. page, full (contact page variant), send */ -}}
+{{- $current := .page -}}
+{{- $full := .full -}}
+<input type="hidden" name="language" value="{{ site.Language.Lang }}">
+<input type="hidden" name="page" value="{{ $current.Permalink }}">
+<p class="hp" aria-hidden="true"><label>Website <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+<div><label for="f-name">{{ T "f_name" }}</label><input id="f-name" name="name" autocomplete="name" required placeholder="{{ T "f_name_ph" }}"></div>
+<div><label for="f-phone">{{ if $full }}{{ T "phone" }}{{ else }}{{ T "f_phone" }}{{ end }}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="{{ if $full }}+373{{ else }}{{ T "f_phone_ph" }}{{ end }}"></div>
+<div{{ if not $full }} class="full"{{ end }}><label for="f-email">{{ T "f_email" }}</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="{{ T "f_email_ph" }}"></div>
+{{- if $full }}
+<div><label for="f-company">{{ T "f_company" }}</label><input id="f-company" name="company" autocomplete="organization" placeholder="{{ T "f_company_ph" }}"></div>
+{{- end }}
+<div class="full"><label for="f-area">{{ T "f_area" }}</label>
+  <select id="f-area" name="area" required>
+    <option value="">{{ T "f_area_ph" }}</option>
+    {{- range (site.GetPage "/services").RegularPages.ByWeight }}
+    <option{{ if eq . $current }} selected{{ end }}>{{ .Params.number }}. {{ .Title }}</option>
+    {{- end }}
+  </select>
+</div>
+{{- if $full }}
+<div class="full"><label for="f-task">{{ T "f_task" }}</label><textarea id="f-task" name="message" rows="4" placeholder="{{ T "f_task_ph" }}"></textarea></div>
+<div class="full consent"><input id="f-consent" type="checkbox" name="consent" value="yes" required><label for="f-consent">{{ T "f_consent" }} {{ partial "policy-link.html" . }}</label></div>
+{{- end }}
+<div class="full">
+  <button class="cta cta-primary" type="submit">{{ .send }}</button>
+  {{- if not $full }}<p class="note">{{ T "f_note" }} {{ partial "policy-link.html" . }}.</p>{{ end }}
+  <p class="status" role="status"></p>
+</div>

@@ -1,0 +1,4 @@
+{{- /* Link to the request form: on this page if it has one, otherwise on Contacts. */ -}}
+{{- $onPage := or .IsHome (in (slice "about" "contact") .Section) (and .IsPage (eq .Section "services")) -}}
+{{- if $onPage }}{{ return "#request" }}{{ end -}}
+{{- return (printf "%s#request" (site.GetPage "/contact").RelPermalink) -}}

@@ -1,0 +1,2 @@
+{{- if not .action }}{{ warnidf "form-off" "Form endpoints are empty in config/_default/params.toml: forms will not send anything." }}{{ end -}}
+<form class="{{ .class }}" method="post" action="{{ .action }}" data-form data-ok="{{ .ok }}" data-err="{{ T "f_err" }}" data-off="{{ T "f_off" }}">

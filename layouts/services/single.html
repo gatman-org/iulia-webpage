@@ -1,0 +1,65 @@
+{{ define "main" }}
+{{ $p := .Params }}
+<section class="s-hero{{ if $p.header_image }} s-hero-photo{{ end }}">
+  {{ with $p.header_image }}{{ partial "pic.html" (dict "src" . "alt" "" "ratio" 0.5 "widths" (slice 900 1900) "class" "bg" "eager" true) }}{{ end }}
+  <div class="big-num" aria-hidden="true">{{ $p.number }}</div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ site.Home.RelPermalink }}">{{ T "home" }}</a> / <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a> / <span aria-current="page">{{ .Title }}</span></nav>
+    <div class="eyebrow gold">{{ T "direction" }} {{ $p.number }}</div>
+    <h1>{{ $p.heading }}</h1>
+    <p class="sub">{{ .Description }}</p>
+    <div class="ctas"><a class="cta cta-white" href="#request">{{ $p.cta }} →</a><a class="cta cta-ghost" href="{{ .Parent.RelPermalink }}">{{ T "all_services" }}</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap pains">
+    <div>
+      <div class="eyebrow">{{ T "pains_eyebrow" }}</div>
+      <h2>{{ T "pains_title" }}</h2>
+      <ol>{{ range $p.pains }}<li>{{ . }}</li>{{ end }}</ol>
+    </div>
+    <div class="photo">{{ partial "pic.html" (dict "src" $p.image "alt" $p.image_alt "ratio" 0.75 "widths" (slice 480 800 1120) "sizes" "(min-width:900px) 505px, 100vw") }}</div>
+  </div>
+</section>
+
+<section class="mist">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">{{ T "scope_eyebrow" }}</div><h2>{{ T "scope_title" }}</h2></div>
+    <div class="scope">
+      {{ range $i, $s := $p.scope }}
+      <details name="scope"{{ if not $i }} open{{ end }}><summary><i>0{{ add $i 1 }}</i><h3>{{ .title }}</h3></summary><p>{{ .text }}</p></details>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section><div class="wrap">{{ partial "steps.html" (dict "eyebrow" (T "steps_eyebrow") "title" (T "steps_title") "items" $p.steps) }}</div></section>
+
+<section class="mist">
+  <div class="wrap result">
+    <div>
+      <div class="eyebrow">{{ T "result" }}</div>
+      <div class="rule"></div>
+      <p class="lead">{{ $p.result }}</p>
+      <dl class="stats">{{ range $p.stats }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}</dl>
+    </div>
+    <div class="format">
+      <h3>{{ T "format" }}</h3>
+      <p>{{ $p.format }}</p>
+      {{ with $p.deliverables }}<h3>{{ T "deliverables" }}</h3><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      <a class="cta cta-primary" href="#request">{{ $p.cta }} →</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">{{ T "related_eyebrow" }}</div><h2>{{ T "related_title" }}</h2></div>
+    <div class="cards">
+      {{ range $p.related }}{{ range where site.RegularPages "Params.number" . }}{{ if eq .Section "services" }}{{ partial "service-card.html" (dict "page" . "label" (T "go")) }}{{ end }}{{ end }}{{ end }}
+    </div>
+  </div>
+</section>
+{{ partial "request.html" (dict "page" . "title" $p.cta "send" (T "f_send_service")) }}
+{{ end }}

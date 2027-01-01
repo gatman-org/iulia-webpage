@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="s-hero post-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ site.Home.RelPermalink }}">{{ T "home" }}</a> / <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></nav>
+    <span class="tag">{{ T (printf "cat_%s" .Params.category) }}</span>
+    <h1>{{ .Title }}</h1>
+    {{ partial "post-meta.html" . }}
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <p class="intro">{{ .Description }}</p>
+    <div class="prose-ir">{{ .Content }}</div>
+    <div class="author">
+      {{ partial "pic.html" (dict "src" "images/iulia-raiscaia-avatar.jpg" "alt" "" "ratio" 1.0 "widths" (slice 96 192) "sizes" "72px") }}
+      <div class="sign">{{ T "person" }}<span>{{ T "role" }}</span></div>
+    </div>
+    <p><a class="more" href="{{ .Parent.RelPermalink }}">← {{ T "back" }}</a></p>
+  </div>
+</section>
+{{ partial "banner.html" (dict "page" . "title" (T "blog_banner_title") "text" (T "blog_banner_text")) }}
+{{ end }}

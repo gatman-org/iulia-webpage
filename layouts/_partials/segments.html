@@ -1,0 +1,8 @@
+{{- with site.Home.Params.segments }}
+<div class="head"><div class="eyebrow">{{ .eyebrow }}</div><h2>{{ .title }}</h2></div>
+<div class="segs">
+  {{- range .items }}
+  <div class="seg"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
+  {{- end }}
+</div>
+{{- end }}

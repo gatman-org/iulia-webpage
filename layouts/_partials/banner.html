@@ -1,0 +1,9 @@
+<section class="banner">
+  <div class="txt">
+    <div class="eyebrow gold">{{ T "banner_eyebrow" }}</div>
+    <h2>{{ .title }}</h2>
+    <p>{{ .text }}</p>
+    <a class="cta cta-white" href="{{ partial "book-url.html" .page }}">{{ T "book" }} →</a>
+  </div>
+  {{ partial "pic.html" (dict "src" "images/iulia-raiscaia-diagnostic.jpg" "alt" (T "portrait_alt") "ratio" 0.6654 "widths" (slice 800 1400) "sizes" "(min-width:900px) 45vw, 100vw") }}
+</section>
