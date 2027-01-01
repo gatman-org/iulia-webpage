@@ -5,6 +5,10 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="theme-color" content="#0F172A">
+{{- /* Demo copies stay out of search engines; only the final domain is indexed. */ -}}
+{{- if ne (urls.Parse site.BaseURL).Host "irsmartsales.md" }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{- if .IsTranslated }}
 {{- range .AllTranslations }}
